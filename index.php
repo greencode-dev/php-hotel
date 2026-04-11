@@ -40,6 +40,14 @@
 
     ];
 
+    $parking_requested = false;
+
+    if (isset($_GET['parking']) && $_GET['parking'] == 'on') {
+        $parking_requested = true;
+    }
+
+
+
 ?>
 
 <!DOCTYPE html>
@@ -48,13 +56,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PHP Hotels</title>
-    
+
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
 <body>
     <div class="container-fluid">
+
     <h1>Hotel</div>
+
+    <hr>
+    <h2>Filtri</h2>
+    <form action="">
+        <div class="form-check">
+            <input id="parking" name="parking" class="form-check-input" type="checkbox">
+            <label for="parking">Disponibilità Parcheggio</label>
+
+            <button>Filtra</button>
+        </div>
+
+    </form>
+    <hr class="mb-3">
     
     <table class="table">
         <thead>
@@ -69,6 +91,11 @@
         <tbody>
             <?php
             foreach ($hotels as $hotel) {
+
+                if ($parking_requested && !$hotel['parking']) {
+                    continue;
+                }
+
                 ?>
                     <tr>
                         <td><?php echo $hotel['name'] ?></td>
