@@ -48,13 +48,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PHP Hotels</title>
+    
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
 <body>
-    <div>
+    <div class="container-fluid">
     <h1>Hotel</div>
     
-    <table>
+    <table class="table">
         <thead>
             <tr>
                 <th>Nome</th>
