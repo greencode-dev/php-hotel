@@ -61,53 +61,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PHP Hotels</title>
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
-<body>
-    <div class="container-fluid">
+<body class="bg-light">
+    <div class="container py-5">
 
-        <h1>Hotel</div>
+        <h1 class="display-5 fw-bold mb-4 text-primary">Hotel</h1>
 
-        <hr class="mb-1">
-
-        <h2>Filtri</h2>
-
-        <form action="">
-            <div class="d-flex mb-3">
-                <div class="form-control">
-                    <div class="form-check">
-                        <input id="parking" name="parking" class="form-check-input" type="checkbox">
-                        <label for="parking">Disponibilità Parcheggio</label>
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title mb-3 text-secondary">Filtra Ricerca</h5>
+                <form action="" method="GET">
+                    <div class="row align-items-center g-3">
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input id="parking" name="parking" class="form-check-input" type="checkbox" <?php echo $parking_requested ? 'checked' : '' ?>>
+                                <label class="form-check-label" for="parking">Disponibilità Parcheggio</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <label class="input-group-text" for="vote_requested">Voto Minimo</label>
+                                <select class="form-select" id="vote_requested" name="vote_requested">
+                                    <option value="0" <?php echo $vote_requested == 0 ? 'selected' : '' ?>>Qualsiasi</option>
+                                    <option value="5" <?php echo $vote_requested == 5 ? 'selected' : '' ?>>⭐⭐⭐⭐⭐</option>
+                                    <option value="4" <?php echo $vote_requested == 4 ? 'selected' : '' ?>>⭐⭐⭐⭐</option>
+                                    <option value="3" <?php echo $vote_requested == 3 ? 'selected' : '' ?>>⭐⭐⭐</option>
+                                    <option value="2" <?php echo $vote_requested == 2 ? 'selected' : '' ?>>⭐⭐</option>
+                                    <option value="1" <?php echo $vote_requested == 1 ? 'selected' : '' ?>>⭐</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6 d-flex justify-content-end gap-2">
+                            <button type="submit" class="btn btn-primary ">Applica Filtri</button>
+                            <a href="index.php" class="btn btn-danger">Reset</a>
+                        </div>
                     </div>
-                </div>
-                
-                <div class="form-control">
-                    <div class="input-group mb-3">
-                        <label class="input-group-text" for="vote_requested">Voto Minimo</label>
-                        <select class="form-select" id="vote_requested" name="vote_requested">
-                            <option selected>Seleziona...</option>
-                            <option value="1">⭐</option>
-                            <option value="2">⭐⭐</option>
-                            <option value="3">⭐⭐⭐</option>
-                            <option value="4">⭐⭐⭐⭐</option>
-                            <option value="5">⭐⭐⭐⭐⭐</option>
-                        </select>
-                    </div>
-                </div>
+                </form>
             </div>
-                
-            <button>Filtra</button>
+        </div>
 
-        </form>
-
-        <hr class="mb-1">
-        
-        <table class="table">
-            <thead>
+        <div class="table-responsive bg-white rounded shadow-sm p-3">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-light">
                 <tr>
-                    <th>Nome</th>
-                    <th>Descrizione</th>
+                    <th class="col-3">Nome</th>
+                    <th class="col-5">Descrizione</th>
                     <th>Parcheggio</th>
                     <th>Voto</th>
                     <th>Distanza dal centro</th>
@@ -127,17 +128,18 @@
 
                     ?>
                         <tr>
-                            <td><?php echo $hotel['name'] ?></td>
+                            <td class="fw-bold"><?php echo $hotel['name'] ?></td>
                             <td><?php echo $hotel['description'] ?></td>
-                            <td><?php echo $hotel['parking'] ? 'Si' : 'No' ?></td>
-                            <td><?php echo $hotel['vote'] ?></td>
-                            <td><?php echo $hotel['distance_to_center'] ?></td>
+                            <td><?php echo $hotel['parking'] ? '<span class="badge bg-success">Si</span>' : '<span class="badge bg-danger">No</span>' ?></td>
+                            <td><?php echo $hotel['vote'] ?> / 5</td>
+                            <td><?php echo $hotel['distance_to_center'] ?> km</td>
                         </tr>
                     <?php
                 }
                 ?>
             </tbody>
-        </table>
+            </table>
+        </div>
     </div>
 </body>
 </html>
